@@ -1,0 +1,10 @@
+const assert=require("assert");
+const {resumen,solapamientos,recursosFaltantes,fases,disponibles}=require("./app.js");
+const r=resumen(fases,disponibles);
+assert.strictEqual(r.ventana_horas,7);
+assert.strictEqual(r.horas_trabajo,8);
+assert.deepStrictEqual(r.faltan,["camillas"]);
+assert.strictEqual(solapamientos(fases).length,1);
+assert.deepStrictEqual(recursosFaltantes(fases,["transporte","radios","sala","camillas"]),[]);
+assert.throws(()=>resumen([{nombre:"X",responsable:"A",inicio:0,duracion:0,recursos:[]}],[]));
+console.log("6 pruebas OK");
